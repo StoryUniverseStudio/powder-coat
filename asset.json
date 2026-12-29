@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "powder-coat",
+  "title": "Powder coat",
+  "description": "Powder-coated steel for Blender and Cycles in six finishes, with chips, scuffs and rust.",
+  "version": "1.0.0",
+  "type": "material",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/powder-coat",
+  "tags": [
+    "furniture",
+    "metal",
+    "modern",
+    "paint",
+    "powder-coat",
+    "steel"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
