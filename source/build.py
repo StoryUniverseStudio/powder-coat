@@ -5,16 +5,17 @@ The materials use no pictures. Change the settings in LOOKS. Don't edit the .ble
 """
 import bpy, os
 NAME = 'Powder coat'
-#        name: colour, shine, sandy texture
+#        name: colour, shine, sandy texture, and for silver also chips, scuffs, rust and how metallic it is
 LOOKS = {'Black powder coat': ((.012, .012, .013), .55, 0.),
          'Black textured powder coat': ((.014, .014, .015), .22, 1.),
          'Grey powder coat': ((.155, .160, .165), .55, 0.),
          'Beige powder coat': ((.470, .400, .290), .55, 0.),
          'Brown powder coat': ((.050, .030, .020), .50, 0.),
-         'White powder coat': ((.740, .735, .710), .62, 0.)}
+         'White powder coat': ((.740, .735, .710), .62, 0.),
+         'Silver powder coat': ((.560, .560, .555), .58, 0., .5, .4, .15, .8)}
 ATTRIBUTES = ('wear', 'cavity', 'grime', 'damp')
 SIZES = ()
-SETTINGS = (('Colour', 'Color', (.012, .012, .013, 1)), ('Shine', 'Float', .55), ('Sandy texture', 'Float', 0.), ('Chips', 'Float', .5), ('Scuffs', 'Float', .4), ('Rust', 'Float', .15))
+SETTINGS = (('Colour', 'Color', (.012, .012, .013, 1)), ('Shine', 'Float', .55), ('Sandy texture', 'Float', 0.), ('Chips', 'Float', .5), ('Scuffs', 'Float', .4), ('Rust', 'Float', .15), ('Metallic', 'Float', 0.))
 
 
 class Shade:   # short names for shader nodes
@@ -60,7 +61,7 @@ def group():
     # powder melts into a skin with a faint orange-peel ripple. Textured powder is sandy instead
     peel = q.mul(q.cells(p, 330., 'SMOOTH_F1').outputs['Distance'], q.add(.0000165, q.mul(gi['Sandy texture'], -.0000165))); sand = q.mul(q.add(q.noise(p, 2100., 2.), q.mul(q.cells(p, 1500., 'SMOOTH_F1').outputs['Distance'], -.6)), gi['Sandy texture'], .000085)
     high = q.add(q.mul(q.add(peel, sand, q.mul(mid, .000025)), q.add(1., q.mul(chip, -1.))), q.mul(chip, -.00009), q.mul(lip, .000012), q.mul(scuff, -.000006), q.mul(rust, fine, .00008), q.mul(chip, fine, .00002)); b = q.N('ShaderNodeBump'); b.inputs['Strength'].default_value = 1.; b.inputs['Distance'].default_value = 1.; q.put(high, b.inputs['Height'])
-    for i, s in enumerate((col, q.cl(q.add(chip, q.mul(rust, -1.))), w.outputs[0], b.outputs[0])): q.put(s, out.inputs[i])
+    for i, s in enumerate((col, q.cl(q.add(chip, q.mul(rust, -1.), q.mul(gi['Metallic'], q.add(1., q.mul(chip, -1.))))), w.outputs[0], b.outputs[0])): q.put(s, out.inputs[i])
     return g
 
 

@@ -1,10 +1,10 @@
 # Powder coat
 
-Powder-coated steel for Blender and Cycles in six finishes, with chips, scuffs and rust.
+Powder-coated steel for Blender and Cycles in seven finishes, with chips, scuffs and rust.
 
 This repository has materials only, with no models.
 
-![Rods and plates in white, brown, beige, grey and two blacks](images/preview.jpg)
+![Rods and plates in white, brown, beige, silver, grey and two blacks](images/preview.jpg)
 
 ## Files
 
@@ -21,6 +21,7 @@ This repository has materials only, with no models.
 | **Black powder coat** | Smooth black |
 | **Black textured powder coat** | Fine, sandy black. Also passes for moulded plastic |
 | **Grey**, **Beige**, **Brown** and **White powder coat** | Other smooth finishes |
+| **Silver powder coat** | Smooth and metallic, as on appliance doors |
 
 2. Your model needs a UV map called `UVMap`, where 1 unit is 1 metre.
 
@@ -36,7 +37,7 @@ If your model has these point attributes, from 0 to 1, the material responds to 
 | `cavity`, `grime` | Dirt in hollows, or spread out |
 | `damp` | Wet surfaces |
 
-**To change it,** append the material and change the settings on its **Powder coat** node: colour, shine, sandy texture, chips, scuffs and rust.
+**To change it,** append the material and change the settings on its **Powder coat** node: colour, shine, sandy texture, chips, scuffs, rust and how metallic it is.
 
 Made and tested in Blender 5.3 with Cycles. Older versions haven't been tested.
 
@@ -73,4 +74,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** added Silver powder coat and the Metallic setting. The other finishes look the same
 - **1.0.0:** first version
