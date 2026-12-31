@@ -1,23 +1,30 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "powder-coat",
   "title": "Powder coat",
   "description": "Powder-coated steel for Blender and Cycles in seven finishes, with chips, scuffs and rust.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "material",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/powder-coat",
-  "tags": [
-    "furniture",
-    "metal",
-    "modern",
-    "paint",
-    "powder-coat",
-    "steel"
-  ],
+  "tags": ["furniture", "metal", "modern", "paint", "powder-coat", "steel"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "interface": {
+    "offers": [
+      {"name": "Beige powder coat", "kind": "material", "file": "Powder coat.blend", "attributes": ["cavity", "damp", "grime", "wear"]},
+      {"name": "Black powder coat", "kind": "material", "file": "Powder coat.blend", "attributes": ["cavity", "damp", "grime", "wear"]},
+      {
+        "name": "Black textured powder coat",
+        "kind": "material",
+        "file": "Powder coat.blend",
+        "attributes": ["cavity", "damp", "grime", "wear"]
+      },
+      {"name": "Brown powder coat", "kind": "material", "file": "Powder coat.blend", "attributes": ["cavity", "damp", "grime", "wear"]},
+      {"name": "Grey powder coat", "kind": "material", "file": "Powder coat.blend", "attributes": ["cavity", "damp", "grime", "wear"]},
+      {"name": "Silver powder coat", "kind": "material", "file": "Powder coat.blend", "attributes": ["cavity", "damp", "grime", "wear"]},
+      {"name": "White powder coat", "kind": "material", "file": "Powder coat.blend", "attributes": ["cavity", "damp", "grime", "wear"]}
+    ]
   }
 }
